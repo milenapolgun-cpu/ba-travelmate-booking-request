@@ -1,442 +1,280 @@
-**TravelMate Hotel Search and Filtering Module**
+# TravelMate
 
-December 2026
+**Hotel search and filtering module**
 
-Version 1.2
+Business Requirements Document (BRD) · Version 1.2 · December 2026
 
-TravelMate
+## Change history
 
-# Document Revisions
+| **Date** | **Version number** | **Document changes** |
+|---|---|---|
+| 23.10.2026 | 1.0 | Initial version of the document |
+| 26.10.2026 | 1.1 | Functional and non-functional requirements have been refined: traceability to stakeholder requirements has been added (column "Implements SR"); requirements for filters, display of hotels, recommendations, multi-currency and multi-language support have been clarified; the glossary has been updated |
+| 14.12.2026 | 1.2 | Requirements aligned: SLA, availability, sorting, search history and saving. |
 
-| **Date**   | **Version Number** | **Document Changes**                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-|------------|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 23.10.2026 | 1.0                | Initial version of the document                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| 26.10.2026 | 1.1                | Functional and non-functional requirements expanded: traceability to stakeholder requirements added (column "Implements SR"); requirements for filters, hotel display, recommendations, multi-currency and multi-language clarified; glossary updated                                                                                                                                                                                                                           |
-| 02.12.2026 | 1.2                | SR list aligned with the agreed version (29 requirements grouped by area: search, display, filtering, sorting, additional features, history, saving, general). Reviews from external sites removed from search scope. "Rating" and "score" unified under the term "rating". Hotel request form (TM-10) removed. Introduction, business drivers and scope rewritten by priority. Functional and non-functional requirements renumbered to the new SR list and updated priorities |
+### Approval
 
-## Approvals
+| **Role** | **Full name** | **Position** | **Signature** | **Date** |
+|---|---|---|---|---|
+| Project sponsor | | | | |
+| Business owner | | | | |
+| Project manager | | | | |
+| System architect | | | | |
+| Development lead | | | | |
+| UX lead | | | | |
+| Quality lead | | | | |
+| Content lead | | | | |
 
-| **Role**         | **Name** | **Title** | **Signature** | **Date** |
-|------------------|----------|-----------|---------------|----------|
-| Project sponsor  |          |           |               |          |
-| Business owner   |          |           |               |          |
-| Project manager  |          |           |               |          |
-| System architect |          |           |               |          |
-| Development lead |          |           |               |          |
-| UX lead          |          |           |               |          |
-| Quality lead     |          |           |               |          |
-| Content lead     |          |           |               |          |
+## Introduction
 
-# Introduction
+### Project summary
 
-## Project Summary
+The hotel search and filtering module is part of the TravelMate client side. The guest sets the destination, dates and number of guests, sees only hotels with available rooms, and chooses an option taking into account price, rating, amenities and distance to the centre. The platform displays recommended hotels and marketing tags, which are formed on the basis of current data on availability and price.
 
-The hotel search and filtering module is part of the TravelMate client application. Guests enter a destination, dates and party composition, see only hotels with available rooms, and choose an option based on price, rating, amenities and distance to the city center. The platform displays recommended hotels and marketing labels, which are generated from up-to-date availability and price data.
+#### Goals
 
-**Objectives**
+Main goal: increase the conversion from search to booking from 3% to 5% within 6 months after release by showing recommended hotels and marketing tags in the search results.
 
-Primary objective: increase the conversion rate from search to booking from 3% to 5% within 6 months after release by showing recommended hotels and marketing labels in search results.
+Metric: share of search sessions that end with a confirmed booking. Baseline value — 3%, target — 5%, term — 6 months after release.
 
-Metric: share of search sessions that end in a confirmed booking. Baseline is 3%, target is 5%, deadline is 6 months after release.
+Additional goals:
 
-Secondary objectives:
+- ensure the relevance of search results: hotels without free rooms are excluded from the results, and availability and price data are updated no later than 2 seconds after a change at the hotel or in the Channel Manager;
+- collect data on search queries for which guests did not find results, in order to expand the hotel base in under-supplied segments;
+- support several currencies and language versions to enter new markets.
 
-- keep search results up to date: hotels without available rooms are excluded from results, and availability and price data are refreshed within 2 seconds of a change at the hotel or in the Channel Manager;
+#### Priority scale
 
-- collect data on search queries that returned no results, to expand the hotel base in under-served segments;
+Feature priorities are taken from the scale of the "Stakeholder requirements" section (1 — critical, 2 — high, 3 — medium):
 
-- support multiple currencies and language versions to enter new markets.
+- priority 1 (critical for project success): entering search parameters, displaying all hotel cards on the search results page within 2 seconds, showing only hotels with available rooms, a hotel card with the total price, recommended hotels and marketing tags, price filter, sorting by price, default sorting by rating, a message when there are no results and logging of such searches;
+- priority 2 (high): filters by rating 8+, free cancellation, Wi-Fi, parking, meals and star rating; sorting by rating and distance to the centre; map; batches of 20 hotels; multi-currency and multi-language support; loading indicator;
+- priority 3 (medium): search history for 30 days and saving a search in the personal account.
 
-**Priority Scale**
+### Background
 
-Feature priorities follow the scale defined in the Stakeholder Requirements section (1 — critical, 2 — high, 3 — medium):
+At present, the TravelMate system forms search results only on the basis of the filters and sorting selected by the guest. Commercially favourable offers, including hotels with partner agreements and higher margins, do not receive priority in the results. The current conversion from search to booking is 3%.
 
-- Priority 1 (critical to project success): search input, first result within 2 seconds, display of only hotels with available rooms, hotel card with total price, recommended hotels and marketing labels, price filter, sorting by price, default ordering by rating, message when no results are found, and logging of such searches;
+Taking priorities into account, the following problems have been identified, listed by degree of criticality:
 
-- Priority 2 (high): filters for rating 8+, free cancellation, Wi-Fi, parking, meal options and star rating; sorting by rating and distance to the city center; map; results in batches of 20 hotels; multi-currency and multi-language; loading indicator;
+- data on room availability is not synchronised in real time, so hotels without free rooms are displayed in the results (priority 1);
+- there is no mechanism for showing recommended hotels and marketing tags, so favourable offers are not shown first (priority 1);
+- there is no data on which combinations of parameters users do not find results for, which makes it difficult to develop the partner network (priority 1);
+- the platform does not support several currencies and languages, which limits the audience (priority 2);
+- the guest cannot return to previous searches and save the option of interest (priority 3).
 
-- Priority 3 (medium): search history for 30 days and saved searches in the personal account.
+### Business drivers
 
-## Background
+The development of the function is driven by the following business needs, listed by priority:
 
-Today, TravelMate ranks search results only by the filters and sorting the guest selects. Commercially valuable offers, including hotels with partner agreements and higher margins, get no priority in the results. The current conversion rate from search to booking is 3%.
+#### Priority 1
 
-The following problems have been identified, listed by criticality:
+- Revenue growth through an increase in the conversion from search to booking from 3% to 5%
+- Higher margin on sales through priority display of recommended hotels
+- Fulfilment of obligations under partner agreements with hotels
+- Reduction in the number of refusals and complaints related to booking unavailable rooms
+- Obtaining data on unmet demand for developing the partner network
 
-- Room availability is not synchronized in real time, so hotels without available rooms appear in results (priority 1);
-
-- There is no mechanism to show recommended hotels or marketing labels, so valuable offers are not shown first (priority 1);
-
-- There is no data on which combinations of parameters lead to no results, which makes it harder to grow the partner network (priority 1);
-
-- The platform supports only one currency and language, which limits the audience (priority 2);
-
-- Guests cannot return to earlier searches or save a search they are interested in (priority 3).
-
-## Business Drivers
-
-The feature is driven by the following business needs, listed by priority:
-
-**Priority 1**
-
-- Revenue growth from raising the search-to-booking conversion rate from 3% to 5%
-
-- Higher margins from giving priority to recommended hotels
-
-- Fulfilling obligations under partner agreements with hotels
-
-- Fewer failed bookings and complaints caused by unavailable rooms
-
-- Collecting data on unmet demand to develop the partner network
-
-**Priority 2**
+#### Priority 2
 
 - Entering new markets through multi-currency and multi-language support
 
-**Priority 3**
+#### Priority 3
 
-- Guest retention through search history and saved searches
+- Retaining guests through search history and saving a search
 
-# Project Scope
+## Project scope
 
-| **In scope**                                                                                                                    | **Priority** | **Out of scope**                                                                   |
-|---------------------------------------------------------------------------------------------------------------------------------|--------------|------------------------------------------------------------------------------------|
-| Destination input with autocomplete (city, district, landmark)                                                                  | 1            | Booking checkout and guest data entry                                              |
-| Check-in and check-out date calendar with weekends highlighted                                                                  | 1            | Payment processing and refunds                                                     |
-| Number of adults, children and the age of each child                                                                            | 1            | Hotel detail page (gallery, description, full data set)                            |
-| Display of only hotels with available rooms; availability sync via API / Channel Manager with a delay of no more than 2 seconds | 1            | Writing, moderating and displaying guest reviews and reviews from external sites   |
-| Hotel card with total price for the full stay, main room photo and distance to the city center                                  | 1            | Filters for amenities not listed in the requirements (gym, transfer, pets allowed) |
-| Recommended hotels at the top of the results, based on margin and partner agreements                                            | 1            | Building our own Channel Manager (integration with existing ones via API only)     |
-| Marketing labels that reflect actual data                                                                                       | 1            | Loyalty programs and promo codes                                                   |
-| Nightly price slider filter and sorting by price; default ordering by rating                                                    | 1            | Chat between guest and hotel                                                       |
-| Message when no results are found and logging of searches with no results                                                       | 1            |                                                                                    |
-| Filters for rating 8+, free cancellation, Wi-Fi, parking, meals and star rating; filter reset                                   | 2            |                                                                                    |
-| Sorting by rating and distance to the city center; one active sort at a time                                                    | 2            |                                                                                    |
-| Viewing hotel location on a map                                                                                                 | 2            |                                                                                    |
-| Multi-currency and multi-language support                                                                                       | 2            |                                                                                    |
-| Search history for the last 30 days                                                                                             | 3            |                                                                                    |
-| Saving a search in the personal account and changing dates in a saved search                                                    | 3            |                                                                                    |
+| **In scope** | **Priority** | **Out of scope** |
+|---|---|---|
+| Entering a destination with autocomplete (city, district, attraction) | 1 | Booking checkout and entering guest data |
+| Calendar of check-in and check-out dates with weekends highlighted | 1 | Processing payments and refunds |
+| Specifying the number of adults, children and the age of each child | 1 | Detailed hotel page (gallery, description, full set of data) |
+| Showing only hotels with available rooms; synchronisation of availability via API / Channel Manager; availability is checked during the search and when the hotel page is opened | 1 | Writing, moderation and display of guest reviews and reviews from external websites |
+| Hotel card with the total price for the whole period, a photo of the main room and the distance to the centre | 1 | Filters for amenities not listed in the requirements (gym, transfer, pets allowed) |
+| Recommended hotels at the top of the list based on margin and partner agreements | 1 | Development of an own Channel Manager (only integration with existing ones via API) |
+| Marketing tags that correspond to reality, based on current data | 1 | Loyalty programmes and promo codes |
+| Filter by price per night (slider) and sorting by price; default sorting by rating | 1 | Chat between the guest and the hotel |
+| A message when there are no results and logging of searches without results | 1 | |
+| Filters by rating 8+, free cancellation, Wi-Fi, parking, meals and star rating; resetting filters | 2 | |
+| Sorting by rating and distance to the centre; one active sorting | 2 | |
+| Viewing the hotel's location on the map | 2 | |
+| Multi-currency and multi-language support | 2 | |
+| Search history for the last 30 days | 3 | |
+| Saving a search in the personal account and changing dates in a saved search | 3 | |
 
-## System Perspective
+### System context
 
-The hotel search and filtering module is part of the TravelMate client application and covers the user journey from entering search parameters to opening a specific hotel from the results list.
+The hotel search and filtering module is part of the TravelMate platform's client side and covers the user path from entering search parameters to moving to a specific hotel from the results list.
 
 The module interacts with the following systems:
 
-| **No.** | **Component**                              | **Purpose**                                                                                               |
-|---------|--------------------------------------------|-----------------------------------------------------------------------------------------------------------|
-| 1       | Hotel database                             | Hotel descriptions, amenities, photos, coordinates, rating                                                |
-| 2       | Channel Manager / hotel API                | Real-time room availability and prices                                                                    |
-| 3       | Maps and geolocation service               | Destination autocomplete in the selected language, hotel display on the map, distance to the city center  |
-| 4       | Currency rate service                      | Conversion of prices into the selected currency                                                           |
-| 5       | Recommendations module                     | Identifies recommended hotels based on margin and partner agreements                                      |
-| 6       | Localization module                        | Storage of interface and reference translations (amenities, statuses, texts) and supported languages      |
-| 7       | Analytics system                           | Collection of no-result search data and report generation                                                 |
-| 8       | Hotel page (adjacent module, out of scope) | Passes the selected hotel and search parameters (dates, number of guests) for further viewing and booking |
+| **No.** | **Component** | **Purpose** |
+|---|---|---|
+| 1 | Hotel database | Hotel descriptions, amenities, photos, coordinates, rating |
+| 2 | Channel Manager / hotel API | Current availability of rooms and prices in real time |
+| 3 | Map and geolocation service | Destination autocomplete in the interface language, display of the hotel on the map, distance to the centre |
+| 4 | NBU rate (official rate for the day of the search) | Conversion of prices into the selected currency |
+| 5 | Recommendations module | Determination of recommended hotels based on margin and partner agreements |
+| 6 | Localisation module | Translations of interface elements and reference data (amenities, statuses, texts), language support |
+| 7 | Analytics system | Collection of data on searches without results and generation of reports |
+| 8 | Hotel page (adjacent module, outside the project scope) | Transfer of the selected hotel and search parameters (dates, number of guests) for further viewing and booking |
 
-## Assumptions, Constraints, Risks and Issues
+### Assumptions, constraints, risks and issues
 
-<table>
-<colgroup>
-<col style="width: 21%" />
-<col style="width: 78%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Category</strong></th>
-<th><strong>Description</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Assumptions</td>
-<td><p>Assumption 1. Hotels are connected to a Channel Manager or provide an API for sharing room availability.</p>
-<p>Assumption 2. Margin and partner agreement data is available in the system and maintained up to date by the business owner.</p>
-<p>Assumption 3. The permitted availability sync delay is no more than 2 seconds.</p>
-<p>Assumption 4. Every hotel in the database has coordinates, rating, amenity details and photos.</p></td>
-</tr>
-<tr class="even">
-<td>Constraints</td>
-<td><p>Constraint 1. Marketing labels are shown only based on current room availability and price data (in compliance with consumer protection law).</p>
-<p>Constraint 2. The solution must fit the existing platform architecture and database structure.</p>
-<p>Constraint 3. Integration is possible only with Channel Managers that provide an API.</p></td>
-</tr>
-<tr class="odd">
-<td>Risks</td>
-<td><p>Risk 1. Delays or failures in hotel APIs may show unavailable rooms and lead to double bookings.</p>
-<p>Risk 2. Inaccurate marketing labels may cause legal and reputational damage.</p>
-<p>Risk 3. During peak load, results may take longer than 2 seconds to display.</p></td>
-</tr>
-<tr class="even">
-<td>Issues</td>
-<td><p>Issue 1. Not all hotels are connected to a Channel Manager; a way to update availability for them must be defined.</p>
-<p>Issue 2. The list of supported currencies and languages for the first release is not yet defined.</p></td>
-</tr>
-</tbody>
-</table>
+| **Category** | **Description** |
+|---|---|
+| Assumptions | Assumption 1. Hotels are connected to a Channel Manager or provide an API for transferring room availability data.<br>Assumption 2. Data on margins and partner agreements is available in the system and is kept up to date by the business owner.<br>Assumption 3. The permissible delay in synchronising availability is no more than 2 seconds.<br>Assumption 4. For each hotel in the database, coordinates, rating, information on amenities and photos are filled in. |
+| Constraints | Constraint 1. Marketing tags are displayed only on the basis of current data on room availability and price (in compliance with consumer protection legislation).<br>Constraint 2. The solution must comply with the existing architecture and database structure of the platform.<br>Constraint 3. Integration is possible only with Channel Managers that provide an API. |
+| Risks | Risk 1. Delays or failures of hotel APIs may lead to the display of unavailable rooms and double bookings.<br>Risk 2. Inaccurate marketing tags may lead to legal and reputational consequences.<br>Risk 3. During peak load periods, the time to display results may exceed 2 seconds. |
+| Issues | Problem 1. Not all hotels are connected to a Channel Manager. For such hotels availability is not confirmed: they are shown with the mark "Availability to be confirmed". |
 
-# Stakeholder Requirements
+## Stakeholder requirements
 
-<table>
-<colgroup>
-<col style="width: 13%" />
-<col style="width: 86%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>ID</strong></th>
-<th><strong>Requirement</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td colspan="2"><strong>1. Search input</strong></td>
-</tr>
-<tr class="even">
-<td>SR-001</td>
-<td><p>The guest must be able to quickly enter the main search parameters:</p>
-<p>SR-001.1 — destination with autocomplete;</p>
-<p>SR-001.2 — dates in a calendar with weekends highlighted; past dates unavailable;</p>
-<p>SR-001.3 — number of adults and children;</p>
-<p>SR-001.4 — age of each child.</p></td>
-</tr>
-<tr class="odd">
-<td colspan="2"><strong>2. Results display</strong></td>
-</tr>
-<tr class="even">
-<td>SR-002</td>
-<td>The guest must receive search results almost instantly — first result within 2 seconds</td>
-</tr>
-<tr class="odd">
-<td>SR-003</td>
-<td>The guest must see a loading indicator while the search is running</td>
-</tr>
-<tr class="even">
-<td>SR-004</td>
-<td>The guest must see only hotels with available rooms for the selected dates; availability data must be current (delay no more than 2 seconds)</td>
-</tr>
-<tr class="odd">
-<td>SR-005</td>
-<td>The guest must see 20 hotels per page and the total number of hotels found</td>
-</tr>
-<tr class="even">
-<td>SR-006</td>
-<td>The default order of results is by rating</td>
-</tr>
-<tr class="odd">
-<td>SR-007</td>
-<td>The guest must see on the hotel card the total price for the full stay, the main room photo and the distance to the city center</td>
-</tr>
-<tr class="even">
-<td>SR-008</td>
-<td>The guest must be able to go from the hotel card on the results page to the hotel page in one click</td>
-</tr>
-<tr class="odd">
-<td>SR-009</td>
-<td>The system must show recommended hotels (based on margin and partner agreements) at the top of the results list, provided they match the guest's search parameters and filters</td>
-</tr>
-<tr class="even">
-<td>SR-010</td>
-<td>The system must show precise marketing labels on hotel cards (for example, "Only 1 room left", "Best price")</td>
-</tr>
-<tr class="odd">
-<td colspan="2"><strong>3. Filtering</strong></td>
-</tr>
-<tr class="even">
-<td>SR-011</td>
-<td>The guest must be able to filter results by nightly price using a slider</td>
-</tr>
-<tr class="odd">
-<td>SR-012</td>
-<td>The guest must be able to filter results by rating 8+</td>
-</tr>
-<tr class="even">
-<td>SR-013</td>
-<td>The guest must be able to filter results to hotels with free cancellation</td>
-</tr>
-<tr class="odd">
-<td>SR-014</td>
-<td>The guest must be able to filter results to hotels with Wi-Fi</td>
-</tr>
-<tr class="even">
-<td>SR-015</td>
-<td>The guest must be able to filter results to hotels with parking</td>
-</tr>
-<tr class="odd">
-<td>SR-016</td>
-<td>The guest must be able to filter results by meal options (including breakfast)</td>
-</tr>
-<tr class="even">
-<td>SR-017</td>
-<td>The guest must be able to filter results by star rating</td>
-</tr>
-<tr class="odd">
-<td>SR-018</td>
-<td>The guest must be able to apply several filters at the same time</td>
-</tr>
-<tr class="even">
-<td colspan="2"><strong>4. Sorting</strong></td>
-</tr>
-<tr class="odd">
-<td>SR-019</td>
-<td>The guest must be able to sort results by price</td>
-</tr>
-<tr class="even">
-<td>SR-020</td>
-<td>The guest must be able to sort results by rating</td>
-</tr>
-<tr class="odd">
-<td>SR-021</td>
-<td>The guest must be able to sort results by distance from the city center</td>
-</tr>
-<tr class="even">
-<td>SR-022</td>
-<td>When filters change, sorting must reset to the default value</td>
-</tr>
-<tr class="odd">
-<td>SR-023</td>
-<td>Only one sort option can be active at a time</td>
-</tr>
-<tr class="even">
-<td colspan="2"><strong>5. Additional features</strong></td>
-</tr>
-<tr class="odd">
-<td>SR-024</td>
-<td>The guest must be able to see a hotel's location on a map: via a button on the hotel card on the results page and on the hotel page</td>
-</tr>
-<tr class="even">
-<td colspan="2"><strong>6. Search history</strong></td>
-</tr>
-<tr class="odd">
-<td>SR-025</td>
-<td>The guest must be able to see their search history for the last 30 days</td>
-</tr>
-<tr class="even">
-<td colspan="2"><strong>7. Saved searches</strong></td>
-</tr>
-<tr class="odd">
-<td>SR-026</td>
-<td>The guest must be able to save a search in the personal account</td>
-</tr>
-<tr class="even">
-<td>SR-027</td>
-<td>The guest must be able to change dates in a saved search</td>
-</tr>
-<tr class="odd">
-<td colspan="2"><strong>8. General requirements</strong></td>
-</tr>
-<tr class="even">
-<td>SR-028</td>
-<td>The system must collect data on searches for which users found no results</td>
-</tr>
-<tr class="odd">
-<td>SR-029</td>
-<td>The system must support multiple currencies and languages</td>
-</tr>
-</tbody>
-</table>
+| **ID** | **Requirement** |
+|---|---|
+| **Entering search parameters** | |
+| SR-001 | The guest must quickly specify the main search parameters:<br>SR-001.1 — destination with autocomplete;<br>SR-001.2 — dates in the calendar with weekends highlighted; past dates are unavailable;<br>SR-001.3 — number of adults and children;<br>SR-001.4 — age of each child. |
+| **Displaying results** | |
+| SR-002 | The guest must receive search results almost instantly — the first 20 hotel cards and the total number of hotels found within 2 seconds |
+| SR-003 | The guest must see a loading indicator while the search is running |
+| SR-004 | The guest must see hotels with available rooms for the selected dates; hotels without a Channel Manager connection are shown with the mark "Availability to be confirmed"; availability data is current at the time of the search and is checked again when the hotel page is opened |
+| SR-005 | The guest must see 20 hotels per page and the total number of hotels found |
+| SR-006 | The default order of results is by rating |
+| SR-007 | The guest must see on the hotel card the total price for the whole period, a photo of the main room and the distance to the centre |
+| SR-008 | The guest must go from the hotel card on the search results page to the hotel page in one click |
+| SR-009 | The system must place recommended hotels (based on margin and partner agreements) that match the guest's search parameters and filters at the top of the list |
+| SR-010 | The system must display accurate marketing tags on hotel cards (for example, "Only 1 room left", "Best price") |
+| **Filtering** | |
+| SR-011 | The guest must filter the results by price per night using a slider |
+| SR-012 | The guest must filter the results by rating 8+ |
+| SR-013 | The guest must filter the results by the availability of free cancellation |
+| SR-014 | The guest must filter the results by the availability of Wi-Fi |
+| SR-015 | The guest must filter the results by the availability of parking |
+| SR-016 | The guest must filter the results by type of meals (including breakfast) |
+| SR-017 | The guest must filter the results by the number of stars |
+| SR-018 | The guest must apply several filters at the same time |
+| **Sorting** | |
+| SR-019 | The guest must sort the results by price |
+| SR-020 | The guest must sort the results by rating |
+| SR-021 | The guest must sort the results by distance from the city centre |
+| SR-022 | When filters change, the selected sorting must be kept |
+| SR-023 | Only one sorting may be active at the same time |
+| **Additional features** | |
+| SR-024 | The guest must see the hotel's location on the map: via a button on the hotel card on the search results page and on the hotel page |
+| **Search history** | |
+| SR-025 | The guest must see the history of their searches for the last 30 days |
+| **Saving a search** | |
+| SR-026 | The guest must save a search in the personal account |
+| SR-027 | The guest must change the dates in a saved search |
+| SR-030 | The guest must rename a saved search |
+| SR-031 | The guest must see hotels that do not match the conditions of a saved search for the new dates in grey, with the reason indicated |
+| SR-032 | The guest must save no more than 20 searches in the "Saved search" folder |
+| **General requirements** | |
+| SR-028 | The system must collect data on searches for which users did not find results |
+| SR-029 | The system must support several currencies and languages |
 
-Requirement priorities are set out in the functional requirements in the Functional Requirements section on a scale of 1 to 5: 1 — critical, 2 — high, 3 — medium, 4 — low, 5 — future.
+The priorities of requirements are given in the functional requirements (section "Functional requirements") on the scale: 1 — critical, 2 — high, 3 — medium, 4 — low, 5 — for the future.
 
-# Functional Requirements
+## Functional requirements
 
-Each functional requirement implements one or more stakeholder requirements (see Stakeholder Requirements); the link is shown in the "Implements SR" column.
+Each functional requirement implements one or more stakeholder requirements (section "Stakeholder requirements"); the link is indicated in the column "Implements SR".
 
-| **Req. ID**                   | **Priority** | **Description**                                                                                                                                                                                            | **Rationale**                                                                                                                                  | **Implements SR**  | **Affected Stakeholders**             |
-|-------------------------------|--------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|---------------------------------------|
-| **Search Input**              |              |                                                                                                                                                                                                            |                                                                                                                                                |                    |                                       |
-| FR-G-001                      | 1            | After 2 characters are entered in the destination field, the system shows suggestions grouped by type: city, district, landmark. If there are no matches, "Destination not found" is shown                 | Users expect a smart input field; autocomplete speeds up entry and prevents misspelled destinations                                            | SR-001.1           | Guest                                 |
-| FR-G-002                      | 1            | Check-in and check-out date calendar with weekends (Saturday and Sunday) highlighted. Past dates are unavailable; the check-out date must be after the check-in date                                       | Weekend prices usually differ from weekday prices; highlighting helps guests plan the trip                                                     | SR-001.2           | Guest                                 |
-| FR-G-003                      | 1            | Party composition: adults are required, minimum 1; children are optional (0 or more); the age of each child (0–17) is selected separately. A child is a guest who has not turned 18 by the check-out date  | Children's ages affect the price; the guest should see the correct price already at the search stage                                           | SR-001.3, SR-001.4 | Guest                                 |
-| FR-G-004                      | 1            | The "Search" button is disabled and empty fields are highlighted until the destination, dates, number of adults and the age of each child (if any) are provided                                            | Prevents showing incorrect prices and availability, which depend on party composition and children's ages                                      | SR-001             | Guest                                 |
-| **Results Display**           |              |                                                                                                                                                                                                            |                                                                                                                                                |                    |                                       |
-| FR-G-005                      | 2            | From the moment "Search" is clicked until results appear, the message "Your request is being processed, please wait" and a loading indicator are shown                                                     | Gives the guest feedback while waiting and reduces abandonment                                                                                 | SR-002, SR-003     | Guest                                 |
-| FR-G-006                      | 1            | The first search result is displayed no later than 2 seconds after "Search" is clicked; further results are loaded in batches                                                                              | The guest sees the first options immediately, even when there are many results                                                                 | SR-002             | Guest                                 |
-| FR-G-007                      | 1            | Results include only hotels with available rooms for the selected dates; availability data is refreshed with a delay of no more than 2 seconds                                                             | Prevents showing unavailable rooms and the failed bookings and complaints that follow                                                          | SR-004             | Guest, Business Owner                 |
-| FR-G-008                      | 2            | Results are shown in batches of 20 hotels; the total number of hotels found is shown above the list; the next batch loads on scroll                                                                        | Fast display of the first results regardless of the total number of hotels                                                                     | SR-005             | Guest                                 |
-| FR-G-009                      | 1            | The default order of results is by rating, highest first                                                                                                                                                   | A clear default sort for most guests                                                                                                           | SR-006             | Guest                                 |
-| FR-G-010                      | 1            | The hotel card shows the total price for the full stay, the main room photo and the distance to the city center                                                                                            | Guests compare options in the list without opening each hotel                                                                                  | SR-007             | Guest                                 |
-| FR-G-011                      | 2            | Clicking a hotel card on the results page opens the hotel page with one click                                                                                                                              | Fewer steps to reach the hotel page                                                                                                            | SR-008             | Guest                                 |
-| FR-G-012                      | 1            | Recommended hotels appear at the top of the list and are marked with the label "Recommended by TravelMate"; the label stays in place for any sort order                                                    | Offers that benefit the platform receive display priority                                                                                      | SR-009             | Business Owner, Guest, Partner Hotels |
-| FR-G-013                      | 1            | Marketing labels ("Only 1 room left", "Best price") are generated from current availability and price data and are shown only while that data is current                                                   | Labels must be accurate; otherwise they create legal and reputational risks                                                                    | SR-010             | Guest, Business Owner                 |
-| **Filtering**                 |              |                                                                                                                                                                                                            |                                                                                                                                                |                    |                                       |
-| FR-G-014                      | 1            | Nightly price filter as a slider with minimum and maximum values                                                                                                                                           | Budget is one of the main criteria for choosing a hotel                                                                                        | SR-011             | Guest                                 |
-| FR-G-015                      | 2            | Rating 8+ filter: only hotels rated 8 or higher are shown                                                                                                                                                  | Removes hotels with low scores                                                                                                                 | SR-012             | Guest                                 |
-| FR-G-016                      | 2            | Free cancellation filter: only hotels with free cancellation are shown                                                                                                                                     | Reduces the financial risk of changing plans                                                                                                   | SR-013             | Guest                                 |
-| FR-G-017                      | 2            | Wi-Fi filter: only hotels with Wi-Fi are shown                                                                                                                                                             | A basic criterion for many guests                                                                                                              | SR-014             | Guest                                 |
-| FR-G-018                      | 2            | Parking filter: only hotels with parking are shown                                                                                                                                                         | Important for guests arriving by car                                                                                                           | SR-015             | Guest                                 |
-| FR-G-019                      | 2            | Meal filter: hotels with the selected meal option, including breakfast, are shown                                                                                                                          | Meal plans are a common factor when comparing prices                                                                                           | SR-016             | Guest                                 |
-| FR-G-020                      | 2            | Star rating filter: one or more values can be selected                                                                                                                                                     | A familiar measure of hotel class                                                                                                              | SR-017             | Guest                                 |
-| FR-G-021                      | 2            | Filters work together with AND logic: only hotels that match the search parameters and all selected filters are shown. The "Reset filters" button returns all filters to their initial state               | Guests combine several criteria and can quickly return to the full list                                                                        | SR-018             | Guest                                 |
-| FR-G-022                      | 1            | If no hotels match the selected parameters and filters, "No hotels match the selected parameters" is shown with a suggestion to reset filters; the event is logged                                         | Keeps the guest on the platform instead of an empty screen; records the no-results scenario                                                    | SR-018, SR-028     | Guest, Business Owner                 |
-| **Sorting**                   |              |                                                                                                                                                                                                            |                                                                                                                                                |                    |                                       |
-| FR-G-023                      | 1            | Sorting by price (ascending and descending)                                                                                                                                                                | One of the main ways to compare options                                                                                                        | SR-019             | Guest                                 |
-| FR-G-024                      | 2            | Sorting by rating (ascending and descending)                                                                                                                                                               | An alternative way to choose by quality                                                                                                        | SR-020             | Guest                                 |
-| FR-G-025                      | 2            | Sorting by distance to the city center                                                                                                                                                                     | Important for guests who need to stay close to the center                                                                                      | SR-021             | Guest                                 |
-| FR-G-026                      | 2            | When any filter changes, sorting returns to the default value                                                                                                                                              | Sorting must not persist silently after the criteria change                                                                                    | SR-022             | Guest                                 |
-| FR-G-027                      | 2            | Only one sort is active at a time; selecting a new sort replaces the previous one                                                                                                                          | Avoids ambiguous result order                                                                                                                  | SR-023             | Guest                                 |
-| **Additional Features**       |              |                                                                                                                                                                                                            |                                                                                                                                                |                    |                                       |
-| FR-G-028                      | 2            | The "Show on map" button appears on the hotel card on the results page and on the hotel page. If the map service is unavailable, the button is hidden                                                      | Guests see where the hotel is relative to the places they care about                                                                           | SR-024             | Guest                                 |
-| **Search History and Saving** |              |                                                                                                                                                                                                            |                                                                                                                                                |                    |                                       |
-| FR-G-029                      | 3            | The system stores the guest's search history for the last 30 days                                                                                                                                          | Guests quickly return to earlier searches                                                                                                      | SR-025             | Guest                                 |
-| FR-G-030                      | 3            | The guest can save a search in the personal account                                                                                                                                                        | Retention: the guest returns to a search they care about                                                                                       | SR-026             | Guest                                 |
-| FR-G-031                      | 3            | The guest can change dates in a saved search and get updated results                                                                                                                                       | A saved search can be reused for other dates without re-entering all parameters                                                                | SR-027             | Guest                                 |
-| **General Requirements**      |              |                                                                                                                                                                                                            |                                                                                                                                                |                    |                                       |
-| FR-G-032                      | 2            | The guest selects the display currency for prices and the interface language; the list of currencies and languages for the first release is to be confirmed                                                | Entry into new markets through multi-currency and multi-language support                                                                       | SR-029             | Guest, Business Owner                 |
-| **Security Requirements**     |              |                                                                                                                                                                                                            |                                                                                                                                                |                    |                                       |
-| FR-S-002                      | 1            | Margin data and the terms of partnership agreements must not be sent to the front end or displayed to the guest                                                                                            | Commercial terms are confidential information of the platform and its partners                                                                 | SR-009             | Business Owner, Partner Hotels        |
-| **Reporting Requirements**    |              |                                                                                                                                                                                                            |                                                                                                                                                |                    |                                       |
-| FR-R-001                      | 1            | The system must log searches with no results: destination, dates, number of adults and children, children's ages, applied filters, currency, language, date and time of the query                          | Business owner requirement: data on unmet demand is needed to expand the hotel base in under-served segments                                   | SR-028             | Business Owner                        |
-| FR-R-002                      | 1            | The system must log cases where the number of results dropped to zero after a filter was applied, indicating the filter that caused it                                                                     | The business owner wants to know which filters users select but find no results for                                                            | SR-028             | Business Owner                        |
-| FR-R-003                      | 2            | The system must generate a report on searches with no results broken down by destination, period, price range and filters, with export to Excel / CSV                                                      | Enables decisions on onboarding new hotels based on the collected data                                                                         | SR-028             | Business Owner                        |
-| FR-R-004                      | 3            | The system must generate a search-to-booking conversion report broken down by: recommended / other hotels, hotels with / without marketing tags                                                            | Allows assessing the contribution of recommendations and tags to conversion growth from 3% to 5%                                               | SR-009, SR-010     | Business Owner                        |
-| **Usability Requirements**    |              |                                                                                                                                                                                                            |                                                                                                                                                |                    |                                       |
-| FR-U-001                      | 2            | On mobile devices, filters open in a separate panel; selected filters are marked with checkboxes, and the number of selected filters is displayed on the button that opens the panel (e.g., "Filters (2)") | Users often search for hotels "on the go"; on a small screen, filters do not cover the results, and the guest sees how many filters are active | SR-011–SR-018      | Guest                                 |
+| **Requirement No.** | **Priority** | **Description** | **Rationale** | **Implements SR** | **Stakeholders** |
+|---|---|---|---|---|---|
+| **Entering search parameters** | | | | | |
+| FR-G-001 | 1 | After 2 characters are entered in the destination field, the system shows hints grouped by type: city, district, attraction. If there are no matches — "Destination not found" | Users expect a "smart" input field; autocomplete speeds up entry and eliminates errors in names | SR-001.1 | Guest |
+| FR-G-002 | 1 | Calendar of check-in and check-out dates with weekends (Sat and Sun) highlighted. Dates in the past are unavailable (according to the hotel's time zone); the check-out date must be later than the check-in date | The cost at weekends usually differs from weekdays; highlighting helps to plan the trip | SR-001.2 | Guest |
+| FR-G-003 | 1 | Composition of guests: adults — a mandatory field, from 1 to 10; children — an optional field, from 0 to 10; the age of each child (0–17 years) is selected separately. A child is a guest who has not yet turned 18 on the check-out date; the age is given in full years on the check-out date, the date of birth is not requested | The age of children affects the price; the guest must see the correct cost already at the search stage | SR-001.3, SR-001.4 | Guest |
+| FR-G-004 | 1 | The "Search" button is blocked, unfilled fields are highlighted until the destination, dates, number of adults and the age of each child (if there are children) are specified | Excludes the display of an incorrect price and availability, which depend on the composition of guests and the age of children | SR-001 | Guest |
+| **Displaying results** | | | | | |
+| FR-G-005 | 2 | If the results are not ready 2 seconds after "Search" is pressed, the message "Please wait, your request is being processed" and a loading indicator are displayed. If the results are not ready after 10 seconds or the server returns an error, the indicator disappears and the message "An error occurred, please try again" and the "Retry" button are shown | Gives the guest feedback while waiting and reduces the number of refusals | SR-002, SR-003 | Guest |
+| FR-G-006 | 1 | The first 20 hotel cards and the total number of hotels found are displayed at the same time, as one batch, no later than 2 seconds after "Search" is pressed; the next batches open with the "Show more" button | The guest immediately sees the results, even if there are many hotels | SR-002 | Guest |
+| FR-G-007 | 1 | In the results — hotels with available rooms for the selected dates; hotels without a Channel Manager connection are shown with the mark "Availability to be confirmed"; availability data is requested at the time of the search; a repeated check is performed when the hotel page is opened | Excludes the display of unavailable rooms and the refusals and complaints associated with them | SR-004 | Guest, Business owner |
+| FR-G-008 | 2 | Results are displayed in batches of 20 hotels; at the bottom of the page, next to the "Show more" button, is the total number of hotels found; the next batch opens with the "Show more" button at the bottom of the page | Fast display of the first results regardless of the total number of hotels | SR-005 | Guest |
+| FR-G-009 | 1 | The default order of results is by rating, from highest to lowest | A clear basic sorting for most guests | SR-006 | Guest |
+| FR-G-010 | 1 | The hotel card shows the total price for the whole period, a photo of the main room and the distance to the city centre in a straight line; the parking status and the free cancellation date are always shown. If the room photo is absent or failed to load, the reception photo or the general hotel photo is shown, and if these are also absent — the placeholder "Room photo requested from the hotel". If the hotel has no coordinates, "Distance to be confirmed" is shown instead of the distance | The guest compares options already in the list without opening each hotel | SR-007 | Guest |
+| FR-G-011 | 2 | The transition from the hotel card on the results page to the hotel page is done with one click | Fewer steps to the hotel page | SR-008 | Guest |
+| FR-G-012 | 1 | Recommended hotels are placed at the top of the list and marked with the label "Recommended by Travel Mate"; the label is kept for any sorting. With equal ratings, recommended hotels are ordered by total price, from cheapest to most expensive | Offers that are favourable for the platform receive display priority | SR-009 | Business owner, Guest, Partner hotels |
+| FR-G-013 | 1 | "Only 1 room left" is formed on the basis of current availability data, "Best price" — by the sign transmitted by the hotel's external API; the hotel is responsible for the accuracy of the sign. Labels are shown only when the data is current | Labels must correspond to reality, otherwise legal and reputational risks arise | SR-010 | Guest, Business owner |
+| **Filtering** | | | | | |
+| FR-G-014 | 1 | Price per night filter — a slider with a minimum and maximum value; the filter compares the price for one night | Budget is one of the main selection criteria | SR-011 | Guest |
+| FR-G-015 | 2 | Filter rating 8+: only hotels with a rating of at least 8 are shown | Allows hotels with low scores to be filtered out | SR-012 | Guest |
+| FR-G-016 | 2 | Filter "Free cancellation": only hotels with free cancellation are shown; the date until which cancellation is free is given according to the hotel's time zone | Reduces the guest's financial risk when changing plans | SR-013 | Guest |
+| FR-G-017 | 2 | Filter "Wi-Fi": only hotels with Wi-Fi are shown | One of the basic criteria for many guests | SR-014 | Guest |
+| FR-G-018 | 2 | Filter "Parking": only hotels with parking are shown; the type of parking (paid or free) is indicated on the card | Important for guests who arrive by car | SR-015 | Guest |
+| FR-G-019 | 2 | Meals filter: hotels with the selected type of meals, including breakfast, are shown | Meals are a frequent criterion when comparing prices | SR-016 | Guest |
+| FR-G-020 | 2 | Star rating filter: one or several values can be selected; the option "no stars" — hotels for which no category is specified | A class criterion familiar to guests | SR-017 | Guest |
+| FR-G-021 | 2 | Filters work together according to the AND logic: hotels that match the search parameters and all selected filters are shown. The "Reset all filters" button returns them to the initial state. Examples: Wi-Fi and parking — the hotel must have both amenities; 4 and 5 stars — either of the two categories is suitable; breakfast and half board — any of the selected options is suitable | The guest combines several criteria and quickly returns to the full list of results | SR-018 | Guest |
+| FR-G-022 | 1 | If there are no hotels for the selected parameters and filters, the message "No hotels were found for your search. Please change your search parameters and try again" is shown; the scenario is recorded in the log | Keeps the guest on the platform instead of an empty screen; records the scenario "search without results" | SR-018, SR-028 | Guest, Business owner |
+| **Sorting** | | | | | |
+| FR-G-023 | 1 | Sorting by price: from cheapest to most expensive (total cost for the whole period including taxes and fees) | One of the main ways to compare options | SR-019 | Guest |
+| FR-G-024 | 2 | Sorting by rating (ascending and descending) | An alternative way to choose by quality | SR-020 | Guest |
+| FR-G-025 | 2 | Sorting by distance to the centre: from nearest to farthest; straight-line distance from the hotel's coordinates to the city centre | Important for guests who need to be close to the centre | SR-021 | Guest |
+| FR-G-026 | 2 | When any filter changes, the selected sorting is kept; new filters are applied after "Search" is pressed | The guest does not have to select the sorting again after each change of filters | SR-022 | Guest |
+| FR-G-027 | 2 | Only one sorting is active at a time; selecting a new one replaces the previous one | Excludes an ambiguous order of results | SR-023 | Guest |
+| **Additional features** | | | | | |
+| FR-G-028 | 2 | The "Show on map" button is displayed on the hotel card on the results page and on the hotel page. If the map service is unavailable, the button is hidden | The guest sees the location of the hotel relative to the places they need | SR-024 | Guest |
+| **Search history and saving** | | | | | |
+| FR-G-029 | 3 | The system keeps the guest's search history for the last 30 days. When a search is opened from history, the results as of the moment of the search are shown; prices and availability are not updated | The guest quickly returns to previous queries | SR-025 | Guest |
+| FR-G-030 | 3 | The guest can save a search in the personal account. When a search is moved to "Saved search", it is removed from history | Retention: the guest returns to the search of interest | SR-026 | Guest |
+| FR-G-031 | 3 | The guest can change the dates in a saved search and get updated results. A saved search cannot be overwritten: new dates are saved only as a new search | A saved search can be used for another period without re-entering the parameters | SR-027 | Guest |
+| FR-G-033 | 3 | The guest can rename a saved search in the "Saved search" folder | The guest distinguishes saved searches and quickly finds the needed one | SR-030 | Guest |
+| FR-G-034 | 3 | Hotels that do not match the conditions of a saved search for the new dates (price or availability) are shown in grey with the reason for the mismatch | The guest immediately sees which hotels do not suit the new dates | SR-031 | Guest |
+| FR-G-035 | 3 | No more than 20 searches are saved in the "Saved search" folder; when the limit is reached, saving does not take place and the message "The limit of saved searches has been reached. If you want to save this search, delete one or more of the previous ones" is shown | Limits the storage volume and allows the folder to be managed | SR-032 | Guest |
+| **General requirements** | | | | | |
+| FR-G-032 | 2 | The guest selects the display currency of prices and the language version of the interface with the switchers in the top right corner of the home page. Currencies: hryvnia, US dollar, euro, pound sterling, zloty; the default is the US dollar. Languages: Ukrainian, English, German, French, Spanish, Polish; the default is English. Prices are displayed in whole units of the selected currency | Entering new markets through multi-currency and multi-language support | SR-029 | Guest, Business owner |
+| **Security requirements** | | | | | |
+| FR-S-002 | 1 | Data on margins and the terms of partner agreements are not transferred to the front end and are not displayed to the guest | Commercial terms are confidential information of the platform and its partners | SR-009 | Business owner, Partner hotels |
+| **Reporting requirements** | | | | | |
+| FR-R-001 | 1 | The system logs searches without results: destination, dates, composition of guests (adults and children), applied filters, currency, language, date and time of the request. The guest's personal data (name, e-mail) is not recorded | Business owner: data on unmet demand is needed to expand the hotel base in under-supplied segments | SR-028 | Business owner |
+| FR-R-004 | 3 | The system generates a report on conversion from search to booking for the selected period, broken down into: recommended / other hotels, hotels with marketing tags / without tags | Allows the contribution of recommendations and tags to the growth of conversion from 3% to 5% to be assessed | SR-009, SR-010 | Business owner |
 
-# Non-Functional Requirements
+## Non-functional requirements
 
-Non-functional requirements define quality characteristics of the solution (speed, data freshness, reliability, usability) and are linked to stakeholder requirements.
+Non-functional requirements define the characteristics of the solution's quality (speed, data relevance, reliability, usability) and are linked to the stakeholder requirements.
 
-| **ID**  | **Requirement**                                                                                                                                                                                                                           | **Implements SR**              |
-|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
-| NFR-001 | Time from clicking "Search" to displaying the first result is no more than 2 seconds for 95% of requests under normal load                                                                                                                | SR-002                         |
-| NFR-002 | Time to refresh results after applying filters or sorting is no more than 1 second for 95% of requests                                                                                                                                    | SR-011–SR-023                  |
-| NFR-003 | Autocomplete suggestions appear no more than 300 ms after a character is entered                                                                                                                                                          | SR-001                         |
-| NFR-004 | Calculation of recommended hotels and marketing labels is completed within the time set in NFR-001 and does not increase results display time                                                                                             | SR-002, SR-009, SR-010         |
-| NFR-005 | NFR-001 and NFR-002 are maintained at a load 3 times the average normal load (peak load to be confirmed with the business owner)                                                                                                          | SR-002                         |
-| NFR-006 | Changes in room availability and prices in the Channel Manager / hotel API are reflected in search results no later than 2 seconds after the change                                                                                       | SR-004, SR-010                 |
-| NFR-007 | Marketing labels are generated from availability and price data received no more than 2 seconds before display; if the data is older, the label is not shown                                                                              | SR-010                         |
-| NFR-008 | Re-checking room availability when a guest opens a hotel page takes no more than 1 second                                                                                                                                                 | SR-008                         |
-| NFR-009 | Currency rates are updated at least once a day                                                                                                                                                                                            | SR-029                         |
-| NFR-010 | Availability of the search module is at least 99.5% per month                                                                                                                                                                             | SR-002, SR-004                 |
-| NFR-011 | A failure of an external service does not stop search: if the map service is unavailable, the results list keeps working and the "Show on map" button is hidden; if the currency service is unavailable, the last received rates are used | SR-024, SR-029                 |
-| NFR-012 | New currencies and languages are added through settings and reference data without code changes                                                                                                                                           | SR-029                         |
-| NFR-013 | The search and results interface is responsive and displays correctly on screens 320 px wide and up (smartphones, tablets, desktops); all search, filter and map functions are available on mobile devices                                | SR-001, SR-002, SR-018, SR-024 |
-| NFR-014 | The touch target size for controls on mobile devices is at least 44×44 px                                                                                                                                                                 | SR-001, SR-005, SR-011, SR-024 |
-| NFR-015 | The module supports the two latest versions of Chrome, Safari, Firefox and Edge, as well as Safari on iOS and Chrome on Android                                                                                                           | SR-001, SR-002, SR-024         |
-| NFR-016 | Data exchange between the client, the search module and external systems uses the secure HTTPS protocol (TLS 1.2 or higher)                                                                                                               | SR-004, SR-010                 |
-| NFR-017 | Logs of searches with no results, the change log for recommendation settings and the log of marketing label impressions are retained for at least 12 months                                                                               | SR-028, SR-009, SR-010         |
+| **ID** | **Requirement** | **Implements SR** |
+|---|---|---|
+| NFR-001 | The time from pressing "Search" to the display of the first 20 hotel cards and the total number of hotels found — no more than 2 seconds for 95% of requests under normal load | SR-002 |
+| NFR-002 | The time to update results after pressing "Search", taking into account the selected filters or sorting — no more than 2 seconds for 95% of requests | SR-011–SR-023 |
+| NFR-003 | The time for autocomplete hints to appear — no more than 300 ms after each character is entered, starting from the second | SR-001 |
+| NFR-004 | The calculation of recommended hotels and marketing tags is performed within the time specified in NFR-001 and does not increase the time to display results | SR-002, SR-009, SR-010 |
+| NFR-005 | The indicators of NFR-001 and NFR-002 are maintained under a load 3 times higher than the average normal load (the peak value is to be specified with the business owner) | SR-002 |
+| NFR-006 | The availability of rooms and prices in the search results correspond to the Channel Manager / hotel API data at the time of the search; a repeated check is performed when the hotel page is opened (NFR-008) | SR-004, SR-010 |
+| NFR-007 | The "Only 1 room left" label is formed on availability data obtained no earlier than 2 seconds before display; for older data the label is not shown. The "Best price" label is formed by the sign transmitted by the hotel's external API; the system does not check freshness, the hotel is responsible for the accuracy | SR-010 |
+| NFR-008 | A repeated check of room availability when moving to the hotel page is performed in no more than 1 second | SR-008 |
+| NFR-009 | The NBU rate for the day of the search is updated at least once a day | SR-029 |
+| NFR-010 | Availability of the search module — at least 99.5% per month | SR-002, SR-004 |
+| NFR-011 | A failure of an external service does not interrupt the search: if the map service is unavailable, the results list works and the "Show on map" button is hidden; if the NBU rate is unavailable, the last received rate is used | SR-024, SR-029 |
+| NFR-012 | New currencies and languages are added through settings and reference data without changing the program code | SR-029 |
+| NFR-013 | The search and results interface is adaptive and displays correctly on screens from 320 px wide; all search, filter and map functions are available on mobile devices | SR-001, SR-002, SR-018, SR-024 |
+| NFR-014 | The size of the tap area of controls on mobile devices — at least 44×44 px | SR-001, SR-005, SR-011, SR-024 |
+| NFR-015 | The module supports the two latest versions of the Chrome, Safari, Firefox and Edge browsers, as well as Safari on iOS and Chrome on Android | SR-001, SR-002, SR-024 |
+| NFR-016 | Data exchange between the client, the search module and external systems is performed over a secure HTTPS protocol (TLS 1.2 and above) | SR-004, SR-010 |
+| NFR-017 | Logs of searches without results, the log of changes to recommendation settings and the log of displays of marketing tags are kept for at least 12 months | SR-028, SR-009, SR-010 |
+| NFR-018 | Opening the next batch of 20 hotels with the "Show more" button — no more than 2 seconds for 95% of requests under normal load | SR-002 |
 
-# List of Acronyms
+## List of abbreviations
 
-| **Abbreviation** | **Full form**                                                                                 |
-|------------------|-----------------------------------------------------------------------------------------------|
-| BRD              | Business Requirements Document                                                                |
-| API              | Application Programming Interface — a programming interface for data exchange between systems |
-| SR               | Stakeholder Requirement                                                                       |
-| FR               | Functional Requirement                                                                        |
-| NFR              | Non-Functional Requirement                                                                    |
+| **Abbreviation** | **Full form** |
+|---|---|
+| BRD | Business Requirements Document — business requirements document |
+| API | Application Programming Interface — a programming interface for data exchange between systems |
+| SR | Stakeholder Requirement — a requirement of a stakeholder |
+| FR | Functional Requirement — a functional requirement |
+| NFR | Non-Functional Requirement — a non-functional requirement |
 
-# Glossary of Terms
+## Glossary
 
-| **Term**                          | **Definition**                                                                                                                                                                                                                                                                                                 |
-|-----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Search-to-booking conversion      | Share of search sessions that end in a confirmed booking                                                                                                                                                                                                                                                       |
-| Channel Manager                   | A system that synchronizes a hotel's room availability and prices across booking platforms                                                                                                                                                                                                                     |
-| Rating                            | Hotel score based on guest reviews; the single term used in the interface and documentation                                                                                                                                                                                                                    |
-| Recommended hotels                | Hotels selected by the recommendations module based on margin and partner agreements that match the guest's search parameters and filters and have rooms available for the selected dates. They are marked with the "Recommended by TravelMate" label and appear at the top of the list under the default sort |
-| "Recommended by TravelMate" label | A green label on a recommended hotel's card that stays in place for any sort order                                                                                                                                                                                                                             |
-| Marketing label                   | A label on a hotel card (for example, "Only 1 room left", "Best price") generated from current room availability and price data                                                                                                                                                                                |
-| Results batch                     | A group of 20 hotels shown in the results list, extended on scroll                                                                                                                                                                                                                                             |
-| Hotel card                        | An item in the results list showing the total price for the full stay, the main room photo, distance to the city center and marketing labels                                                                                                                                                                   |
-| Child                             | A guest who has not turned 18 by the check-out date                                                                                                                                                                                                                                                            |
+| **Term** | **Definition** |
+|---|---|
+| Conversion from search to booking | Share of search sessions that end with a confirmed booking |
+| Channel Manager | A system that synchronises the availability of rooms and the price of a hotel between booking platforms |
+| Rating | A hotel's rating based on guest reviews; a single term in the interface and documentation |
+| Recommended hotels | Hotels selected by the recommendations module on the basis of margin and partner agreements, which match the guest's search parameters and filters and have free rooms for the selected dates. They are marked with the label "Recommended by Travel Mate" and are displayed at the top of the list for any sorting |
+| Label "Recommended by Travel Mate" | A green label on the card of a recommended hotel that is kept for any sorting of results |
+| Marketing tag | A label on the hotel card ("Only 1 room left", "Best price") formed on the basis of current data on room availability and price |
+| Results batch | A group of 20 hotels that is displayed in the results list and opened with the "Show more" button |
+| Hotel card | An element of the results list with the price for the whole period, a photo of the main room, the distance to the centre and marketing tags |
+| Child | A guest who has not turned 18 years old on the check-out date from the hotel |
