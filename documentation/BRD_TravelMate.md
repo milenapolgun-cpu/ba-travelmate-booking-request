@@ -11,7 +11,7 @@ Business Requirements Document (BRD) · Version 1.3 · December 2026
 | 23.10.2026 | 1.0 | Initial version of the document |
 | 26.10.2026 | 1.1 | Functional and non-functional requirements have been refined: traceability to stakeholder requirements has been added (column "Implements SR"); requirements for filters, display of hotels, recommendations, multi-currency and multi-language support have been clarified; the glossary has been updated |
 | 02.12.2026 | 1.2 | SR list aligned with the agreed version (29 requirements grouped by area: search, display, filtering, sorting, additional features, history, saving, general). Reviews from external sites removed from search scope. "Rating" and "score" unified under the term "rating". Hotel request form (TM-10) removed. Introduction, business drivers and scope rewritten by priority. Functional and non-functional requirements renumbered to the new SR list and updated priorities |
-| 15.12.2026 | 1.3 | Requirements aligned: SLA, availability, sorting, search history and saving. Priority scale aligned with SR-002: the first 20 hotel cards and the total number of hotels found within 2 seconds |
+| 15.12.2026 | 1.3 | Requirements aligned: SLA, availability, sorting, search history and saving. Priority scale aligned with SR-002: the first 20 hotel cards and the total number of hotels found within 2 seconds. The rule on updating availability within 2 seconds removed from the goals and assumptions (see FR-G-007, NFR-006) |
 
 ### Approval
 
@@ -40,7 +40,7 @@ Metric: share of search sessions that end with a confirmed booking. Baseline val
 
 Additional goals:
 
-- ensure the relevance of search results: hotels without free rooms are excluded from the results, and availability and price data are updated no later than 2 seconds after a change at the hotel or in the Channel Manager;
+- ensure the relevance of search results: hotels without free rooms are excluded from the results, and availability and price data are requested at the time of the search and checked again when the hotel page is opened;
 - collect data on search queries for which guests did not find results, in order to expand the hotel base in under-supplied segments;
 - support several currencies and language versions to enter new markets.
 
@@ -125,7 +125,7 @@ The module interacts with the following systems:
 
 | **Category** | **Description** |
 |---|---|
-| Assumptions | Assumption 1. Hotels are connected to a Channel Manager or provide an API for transferring room availability data.<br>Assumption 2. Data on margins and partner agreements is available in the system and is kept up to date by the business owner.<br>Assumption 3. The permissible delay in synchronising availability is no more than 2 seconds.<br>Assumption 4. For each hotel in the database, coordinates, rating, information on amenities and photos are filled in. |
+| Assumptions | Assumption 1. Hotels are connected to a Channel Manager or provide an API for transferring room availability data.<br>Assumption 2. Data on margins and partner agreements is available in the system and is kept up to date by the business owner.<br>Assumption 3. For each hotel in the database, coordinates, rating, information on amenities and photos are filled in. |
 | Constraints | Constraint 1. Marketing tags are displayed only on the basis of current data on room availability and price (in compliance with consumer protection legislation).<br>Constraint 2. The solution must comply with the existing architecture and database structure of the platform.<br>Constraint 3. Integration is possible only with Channel Managers that provide an API. |
 | Risks | Risk 1. Delays or failures of hotel APIs may lead to the display of unavailable rooms and double bookings.<br>Risk 2. Inaccurate marketing tags may lead to legal and reputational consequences.<br>Risk 3. During peak load periods, the time to display results may exceed 2 seconds. |
 | Issues | Problem 1. Not all hotels are connected to a Channel Manager. For such hotels availability is not confirmed: they are shown with the mark "Availability to be confirmed". |
