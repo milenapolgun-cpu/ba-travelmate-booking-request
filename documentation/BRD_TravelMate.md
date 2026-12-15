@@ -2,7 +2,7 @@
 
 **Hotel search and filtering module**
 
-Business Requirements Document (BRD) · Version 1.2 · December 2026
+Business Requirements Document (BRD) · Version 1.3 · December 2026
 
 ## Change history
 
@@ -10,7 +10,8 @@ Business Requirements Document (BRD) · Version 1.2 · December 2026
 |---|---|---|
 | 23.10.2026 | 1.0 | Initial version of the document |
 | 26.10.2026 | 1.1 | Functional and non-functional requirements have been refined: traceability to stakeholder requirements has been added (column "Implements SR"); requirements for filters, display of hotels, recommendations, multi-currency and multi-language support have been clarified; the glossary has been updated |
-| 14.12.2026 | 1.2 | Requirements aligned: SLA, availability, sorting, search history and saving. |
+| 02.12.2026 | 1.2 | SR list aligned with the agreed version (29 requirements grouped by area: search, display, filtering, sorting, additional features, history, saving, general). Reviews from external sites removed from search scope. "Rating" and "score" unified under the term "rating". Hotel request form (TM-10) removed. Introduction, business drivers and scope rewritten by priority. Functional and non-functional requirements renumbered to the new SR list and updated priorities |
+| 15.12.2026 | 1.3 | Requirements aligned: SLA, availability, sorting, search history and saving. Priority scale aligned with SR-002: the first 20 hotel cards and the total number of hotels found within 2 seconds |
 
 ### Approval
 
@@ -47,7 +48,7 @@ Additional goals:
 
 Feature priorities are taken from the scale of the "Stakeholder requirements" section (1 — critical, 2 — high, 3 — medium):
 
-- priority 1 (critical for project success): entering search parameters, displaying all hotel cards on the search results page within 2 seconds, showing only hotels with available rooms, a hotel card with the total price, recommended hotels and marketing tags, price filter, sorting by price, default sorting by rating, a message when there are no results and logging of such searches;
+- priority 1 (critical for project success): entering search parameters, displaying the first 20 hotel cards and the total number of hotels found within 2 seconds, showing only hotels with available rooms, a hotel card with the total price, recommended hotels and marketing tags, price filter, sorting by price, default sorting by rating, a message when there are no results and logging of such searches;
 - priority 2 (high): filters by rating 8+, free cancellation, Wi-Fi, parking, meals and star rating; sorting by rating and distance to the centre; map; batches of 20 hotels; multi-currency and multi-language support; loading indicator;
 - priority 3 (medium): search history for 30 days and saving a search in the personal account.
 
