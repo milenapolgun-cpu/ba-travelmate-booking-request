@@ -2,7 +2,7 @@
 
 **Hotel search and filtering module**
 
-Business Requirements Document (BRD) · Version 1.3 · December 2026
+Business Requirements Document (BRD) · Version 1.4 · December 2026
 
 ## Change history
 
@@ -12,6 +12,7 @@ Business Requirements Document (BRD) · Version 1.3 · December 2026
 | 26.10.2026 | 1.1 | Functional and non-functional requirements have been refined: traceability to stakeholder requirements has been added (column "Implements SR"); requirements for filters, display of hotels, recommendations, multi-currency and multi-language support have been clarified; the glossary has been updated |
 | 02.12.2026 | 1.2 | SR list aligned with the agreed version (29 requirements grouped by area: search, display, filtering, sorting, additional features, history, saving, general). Reviews from external sites removed from search scope. "Rating" and "score" unified under the term "rating". Hotel request form (TM-10) removed. Introduction, business drivers and scope rewritten by priority. Functional and non-functional requirements renumbered to the new SR list and updated priorities |
 | 15.12.2026 | 1.3 | Requirements aligned: SLA, availability, sorting, search history and saving. Priority scale aligned with SR-002: the first 20 hotel cards and the total number of hotels found within 2 seconds. The rule on updating availability within 2 seconds removed from the goals and assumptions (see FR-G-007, NFR-006). FR-G-007: behaviour added for when rooms run out before the hotel page is opened |
+| 16.12.2026 | 1.4 | Phased delivery in three sprints and the MVP scope added. Requirements and priorities unchanged |
 
 ### Approval
 
@@ -51,6 +52,8 @@ Feature priorities are taken from the scale of the "Stakeholder requirements" se
 - priority 1 (critical for project success): entering search parameters, displaying the first 20 hotel cards and the total number of hotels found within 2 seconds, showing only hotels with available rooms, a hotel card with the total price, recommended hotels and marketing tags, price filter, sorting by price, default sorting by rating, a message when there are no results and logging of such searches;
 - priority 2 (high): filters by rating 8+, free cancellation, Wi-Fi, parking, meals and star rating; sorting by rating and distance to the centre; map; batches of 20 hotels; multi-currency and multi-language support; loading indicator;
 - priority 3 (medium): search history for 30 days and saving a search in the personal account.
+
+The functions are delivered in phases over three sprints. The MVP is released after sprint 1: entering search parameters, a list of hotels with available rooms and the total price, ordered by rating, recommended hotels, the price filter and going to the hotel page. The other functions, including some priority 1 functions, are added in sprints 2 and 3. The requirements for these functions apply once they are delivered; until then, search results are displayed within 5 seconds.
 
 ### Background
 
