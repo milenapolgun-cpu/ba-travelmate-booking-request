@@ -2,7 +2,7 @@
 
 **Hotel search and filtering module**
 
-Business Requirements Document (BRD) · Version 1.4 · December 2026
+Business Requirements Document (BRD) · Version 1.5 · December 2026
 
 ## Change history
 
@@ -13,6 +13,7 @@ Business Requirements Document (BRD) · Version 1.4 · December 2026
 | 02.12.2026 | 1.2 | SR list aligned with the agreed version (29 requirements grouped by area: search, display, filtering, sorting, additional features, history, saving, general). Reviews from external sites removed from search scope. "Rating" and "score" unified under the term "rating". Hotel request form (TM-10) removed. Introduction, business drivers and scope rewritten by priority. Functional and non-functional requirements renumbered to the new SR list and updated priorities |
 | 15.12.2026 | 1.3 | Requirements aligned: SLA, availability, sorting, search history and saving. Priority scale aligned with SR-002: the first 20 hotel cards and the total number of hotels found within 2 seconds. The rule on updating availability within 2 seconds removed from the goals and assumptions (see FR-G-007, NFR-006). FR-G-007: behaviour added for when rooms run out before the hotel page is opened |
 | 16.12.2026 | 1.4 | Phased delivery in three sprints and the MVP scope added. Requirements and priorities unchanged |
+| 16.12.2026 | 1.5 | Stakeholder requirements merged: SR-019 now also covers SR-020, SR-021 and SR-023; SR-027 also covers SR-030, SR-031 and SR-032. 26 requirements instead of 32. Functionality and priorities unchanged |
 
 ### Approval
 
@@ -159,21 +160,15 @@ The module interacts with the following systems:
 | SR-017 | The guest must filter the results by the number of stars |
 | SR-018 | The guest must apply several filters at the same time |
 | **Sorting** | |
-| SR-019 | The guest must sort the results by price |
-| SR-020 | The guest must sort the results by rating |
-| SR-021 | The guest must sort the results by distance from the city centre |
+| SR-019 | The guest must sort the results by price, rating or distance from the city centre; only one sorting may be active at the same time |
 | SR-022 | When filters change, the selected sorting must be kept |
-| SR-023 | Only one sorting may be active at the same time |
 | **Additional features** | |
 | SR-024 | The guest must see the hotel's location on the map: via a button on the hotel card on the search results page and on the hotel page |
 | **Search history** | |
 | SR-025 | The guest must see the history of their searches for the last 30 days |
 | **Saving a search** | |
 | SR-026 | The guest must save a search in the personal account |
-| SR-027 | The guest must change the dates in a saved search |
-| SR-030 | The guest must rename a saved search |
-| SR-031 | The guest must see hotels that do not match the conditions of a saved search for the new dates in grey, with the reason indicated |
-| SR-032 | The guest must save no more than 20 searches in the "Saved search" folder |
+| SR-027 | The guest must manage a saved search: change the dates, rename it, see hotels that do not match its conditions for the new dates in grey, with the reason indicated, and save no more than 20 searches in the "Saved search" folder |
 | **General requirements** | |
 | SR-028 | The system must collect data on searches for which users did not find results |
 | SR-029 | The system must support several currencies and languages |
@@ -213,19 +208,19 @@ Each functional requirement implements one or more stakeholder requirements (sec
 | FR-G-022 | 1 | If there are no hotels for the selected parameters and filters, the message "No hotels were found for your search. Please change your search parameters and try again" is shown; the scenario is recorded in the log | Keeps the guest on the platform instead of an empty screen; records the scenario "search without results" | SR-018, SR-028 | Guest, Business owner |
 | **Sorting** | | | | | |
 | FR-G-023 | 1 | Sorting by price: from cheapest to most expensive (total cost for the whole period including taxes and fees) | One of the main ways to compare options | SR-019 | Guest |
-| FR-G-024 | 2 | Sorting by rating (ascending and descending) | An alternative way to choose by quality | SR-020 | Guest |
-| FR-G-025 | 2 | Sorting by distance to the centre: from nearest to farthest; straight-line distance from the hotel's coordinates to the city centre | Important for guests who need to be close to the centre | SR-021 | Guest |
+| FR-G-024 | 2 | Sorting by rating (ascending and descending) | An alternative way to choose by quality | SR-019 | Guest |
+| FR-G-025 | 2 | Sorting by distance to the centre: from nearest to farthest; straight-line distance from the hotel's coordinates to the city centre | Important for guests who need to be close to the centre | SR-019 | Guest |
 | FR-G-026 | 2 | When any filter changes, the selected sorting is kept; new filters are applied after "Search" is pressed | The guest does not have to select the sorting again after each change of filters | SR-022 | Guest |
-| FR-G-027 | 2 | Only one sorting is active at a time; selecting a new one replaces the previous one | Excludes an ambiguous order of results | SR-023 | Guest |
+| FR-G-027 | 2 | Only one sorting is active at a time; selecting a new one replaces the previous one | Excludes an ambiguous order of results | SR-019 | Guest |
 | **Additional features** | | | | | |
 | FR-G-028 | 2 | The "Show on map" button is displayed on the hotel card on the results page and on the hotel page. If the map service is unavailable, the button is hidden | The guest sees the location of the hotel relative to the places they need | SR-024 | Guest |
 | **Search history and saving** | | | | | |
 | FR-G-029 | 3 | The system keeps the guest's search history for the last 30 days. When a search is opened from history, the results as of the moment of the search are shown; prices and availability are not updated | The guest quickly returns to previous queries | SR-025 | Guest |
 | FR-G-030 | 3 | The guest can save a search in the personal account. When a search is moved to "Saved search", it is removed from history | Retention: the guest returns to the search of interest | SR-026 | Guest |
 | FR-G-031 | 3 | The guest can change the dates in a saved search and get updated results. A saved search cannot be overwritten: new dates are saved only as a new search | A saved search can be used for another period without re-entering the parameters | SR-027 | Guest |
-| FR-G-033 | 3 | The guest can rename a saved search in the "Saved search" folder | The guest distinguishes saved searches and quickly finds the needed one | SR-030 | Guest |
-| FR-G-034 | 3 | Hotels that do not match the conditions of a saved search for the new dates (price or availability) are shown in grey with the reason for the mismatch | The guest immediately sees which hotels do not suit the new dates | SR-031 | Guest |
-| FR-G-035 | 3 | No more than 20 searches are saved in the "Saved search" folder; when the limit is reached, saving does not take place and the message "The limit of saved searches has been reached. If you want to save this search, delete one or more of the previous ones" is shown | Limits the storage volume and allows the folder to be managed | SR-032 | Guest |
+| FR-G-033 | 3 | The guest can rename a saved search in the "Saved search" folder | The guest distinguishes saved searches and quickly finds the needed one | SR-027 | Guest |
+| FR-G-034 | 3 | Hotels that do not match the conditions of a saved search for the new dates (price or availability) are shown in grey with the reason for the mismatch | The guest immediately sees which hotels do not suit the new dates | SR-027 | Guest |
+| FR-G-035 | 3 | No more than 20 searches are saved in the "Saved search" folder; when the limit is reached, saving does not take place and the message "The limit of saved searches has been reached. If you want to save this search, delete one or more of the previous ones" is shown | Limits the storage volume and allows the folder to be managed | SR-027 | Guest |
 | **General requirements** | | | | | |
 | FR-G-032 | 2 | The guest selects the display currency of prices and the language version of the interface with the switchers in the top right corner of the home page. Currencies: hryvnia, US dollar, euro, pound sterling, zloty; the default is the US dollar. Languages: Ukrainian, English, German, French, Spanish, Polish; the default is English. Prices are displayed in whole units of the selected currency | Entering new markets through multi-currency and multi-language support | SR-029 | Guest, Business owner |
 | **Security requirements** | | | | | |
@@ -241,7 +236,7 @@ Non-functional requirements define the characteristics of the solution's quality
 | **ID** | **Requirement** | **Implements SR** |
 |---|---|---|
 | NFR-001 | The time from pressing "Search" to the display of the first 20 hotel cards and the total number of hotels found — no more than 2 seconds for 95% of requests under normal load | SR-002 |
-| NFR-002 | The time to update results after pressing "Search", taking into account the selected filters or sorting — no more than 2 seconds for 95% of requests | SR-011–SR-023 |
+| NFR-002 | The time to update results after pressing "Search", taking into account the selected filters or sorting — no more than 2 seconds for 95% of requests | SR-011–SR-019, SR-022 |
 | NFR-003 | The time for autocomplete hints to appear — no more than 300 ms after each character is entered, starting from the second | SR-001 |
 | NFR-004 | The calculation of recommended hotels and marketing tags is performed within the time specified in NFR-001 and does not increase the time to display results | SR-002, SR-009, SR-010 |
 | NFR-005 | The indicators of NFR-001 and NFR-002 are maintained under a load 3 times higher than the average normal load (the peak value is to be specified with the business owner) | SR-002 |
